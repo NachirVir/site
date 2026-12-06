@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление вопроса</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Удаление вопроса</h1>
+        <form method="POST" action="{{ url_for('delete_question') }}">
+            <div class="mb-3">
+                <label for="question_text" class="form-label">Текст вопроса</label>
+                <input type="text" class="form-control" id="question_text" name="question_text" required>
+            </div>
+            <button type="submit" class="btn btn-danger">Удалить</button>
+        </form>
+	<a href="{{ url_for('teacher') }}" class="btn btn-secondary mt-3">Вернуться в учительскую панель</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">    <title>Ответы {{ student_name }}</title>
+</head>
+<body>
+    <h1>Ответы {{ student_name }} (Класс {{ student_class }})</h1>
+    <ul>
+        {% for question, answer in student_answers_with_questions %}
+            <li>
+                <strong>Вопрос:</strong> {{ question.question_text }}<br>
+                <strong>Ответ:</strong> {{ answer.student_answer }}
+                <strong style="color: {% if answer.is_correct %}green{% else %}red{% endif %}">{% if answer.is_correct %}Верно{% else %}Неверно{% endif %}</strong>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('teacher') }}">Назад к списку классов</a>
+</body>
+</html>

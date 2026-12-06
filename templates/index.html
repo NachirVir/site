@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Химический тест</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Добро пожаловать в тест по химии!</h1>
+    <form action="{{ url_for('quiz') }}" method="POST">
+        <label for="topic">Выберите тему:</label>
+        <select name="topic" id="topic" required>
+            {% for topic in topics %}
+                <option value="{{ topic }}">{{ topic }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Получить задания</button>
+    </form>
+
+    <a href="{{ url_for('login') }}" class="btn btn-primary">Войти как учитель</a>
+</body>
+</html>

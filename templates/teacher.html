@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Учительская панель</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    <div class="container">
+        <h1>Учительская панель</h1>
+
+        <form method="POST" id="show_answers_form">
+            <div class="form-group">
+                <label for="class">Класс:</label>
+                <select name="class" id="class" class="form-control" required>
+                    <option value="">Выберите класс</option>  <!-- Добавлено пустое значение -->
+                    {% for class_name in classes %}
+                        <option value="{{ class_name }}">{{ class_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Показать ответы</button>
+        </form>
+
+        <div id="clear_answers_form" style="display: none;">  <!-- Скрыта по умолчанию -->
+            <form method="POST" action="{{ url_for('teacher_clear_answers') }}">
+                <input type="hidden" name="class_name" id="class_name_input" value="">
+                <button type="submit" class="btn btn-danger mt-3">Очистить ответы класса</button>
+            </form>
+        </div>
+
+        {% if error_message %}
+            <div class="alert alert-danger mt-3">{{ error_message }}</div>
+        {% endif %}
+
+        {% if students %}
+            <h2>Ответы для класса {{ selected_class }}</h2>
+            <ul class="list-group mt-3">
+                {% for student_name in students %}
+                    <li class="list-group-item">
+                        <strong>{{ student_name }}:</strong>
+                        <a href="{{ url_for('student_details', student_name=student_name, student_class=selected_class) }}" class="btn btn-primary btn-sm">Просмотреть ответы</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary mt-3">Выйти</a>
+        <a href="{{ url_for('add_questions') }}" class="btn btn-primary mt-3">Добавить вопросы</a>
+	<a href="{{ url_for('delete_question') }}" class="btn btn-danger mt-3">Удалить вопрос</a>
+    </div>
+
+    <script>
+        const classSelect = document.getElementById('class');
+        const clearForm = document.getElementById('clear_answers_form');
+        const classNameInput = document.getElementById('class_name_input');
+
+        classSelect.addEventListener('change', () => {
+            classNameInput.value = classSelect.value;
+            clearForm.style.display = classSelect.value ? 'block' : 'none';
+        });
+    </script>
+</body>
+</html>
